@@ -39,13 +39,18 @@ for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.
 |---|---|---|
 | Windows 10 / 11, portable | `Chat1998-v0.08.07-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
 | Windows 10 / 11, installer | `Chat1998-v0.08.07-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
+| Windows 11 on ARM (Snapdragon, Surface Pro X) | `Chat1998-v0.08.07-Windows-11-ARM-portable.zip` or `-Windows-11-ARM-Setup.exe` | same as the Windows 10 / 11 downloads above |
+| Mac with Apple Silicon (M1 or newer) | `Chat1998-v0.08.07-macOS-Apple-Silicon.zip` | unzip, Control-click **Start Chat1998.command** > **Open** > **Open** (the first time only; it is not signed by Apple) |
+| Mac with Intel | `Chat1998-v0.08.07-macOS-Intel.zip` | same as above |
+| Debian, Ubuntu, Mint (PC) | `chat1998_0.08.07-1_amd64.deb` | `sudo apt install ./chat1998_0.08.07-1_amd64.deb`, then `sudo systemctl enable --now chat1998` (or run `chat1998`) |
+| Raspberry Pi OS 64-bit / 32-bit | `chat1998_0.08.07-1_arm64.deb` / `chat1998_0.08.07-1_armhf.deb` | same as above |
 | Arch, CachyOS, EndeavourOS | `chat1998-0.08.07-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
 | Any Linux (Flatpak) | `Chat1998-v0.08.07.flatpak` | `flatpak install --user Chat1998-v0.08.07.flatpak`, then `flatpak run net.chat1998.Chat1998` |
 | Any Linux PC, portable | `Chat1998-v0.08.07-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
 | Raspberry Pi 4 / 5 or 3 (64-bit OS) | `Chat1998-v0.08.07-linux-arm64.tar.gz` | same as above |
 | Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.07-linux-armv7l-RaspberryPi.tar.gz` | same as above |
+| iPhone / iPad | nothing to download | open your chat's address in Safari, **Share > Add to Home Screen**. Chat1998ACP: the same with `https://<your chat>/acp/` |
 | Android 5.0 or newer | `Chat1998-v0.08.07-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
-| iPhone / iPad | nothing to download | in Safari open `http://<your server>:8080/app/` (see *iPhone and iPad* below) |
 | Source code | `Chat1998-v0.08.07-source.zip` | see option B and section 8 |
 
 Then open **http://localhost:8080/**. Other computers on your network use the address the program prints,
@@ -56,25 +61,13 @@ the whole folder to a USB stick or another machine. Installed copies (Setup.exe,
 user folder instead: `%LOCALAPPDATA%\Chat1998`, `~/.local/share/chat1998` (or `/var/lib/chat1998` for the systemd
 service) and `~/.var/app/net.chat1998.Chat1998/`. Set `CHAT1998_HOME` to use another folder.
 
-> **Which Raspberry Pi file?** Run `uname -m`: `aarch64` -> the arm64 file, `armv7l` -> the RaspberryPi (32-bit) file.
+> **Which Raspberry Pi file?** Run `dpkg --print-architecture`: `arm64` -> the arm64 files, `armhf` -> the armhf .deb or
+> the RaspberryPi (32-bit) .tar.gz.
 > A Pi 3 has 1 GB of memory: the chat server is fine; for Chat1998ACP on a Pi 3, its Control Panel opens in Chromium.
 
 > **Android:** the Chat1998 app is the chat page only (it connects to a Chat1998 server running on a PC or Pi);
 > the Chat1998ACP app is the control panel. PC Games and the CRT look need Windows. The apps are signed with the
 > project's own key, so the phone asks you to allow installing them.
-
-### iPhone and iPad
-
-There is no App Store app: every Chat1998 server is itself the iPhone / iPad app. On the phone, open
-`http://<your server>:8080/app/` in **Safari** (or **Help > Chat1998 on iPhone / iPad...** in the chat) and either:
-
-* tap **Share > Add to Home Screen**, or
-* tap **Download the Chat1998 app**, then **Settings > Profile Downloaded > Install** (an iOS Web Clip profile,
-  `Chat1998.mobileconfig`; iOS calls it "Not Verified" because it isn't signed by a company).
-
-Either way you get a full-screen Chat1998 icon that opens your server. For voice chat use the https address
-(`https://<your server>:8443/app/`), because iOS only allows the microphone on secure pages. Only the chat goes on
-iPhone/iPad; Chat1998ACP is for PCs and Android.
 
 ### B) With Node.js (any OS, 20 or newer)
 
@@ -95,6 +88,16 @@ Windows from nodejs.org, then run `start-windows.bat`.
   * **Offline demo**: no server needed; pretend chatters keep the rooms busy so you can try everything.
 
 ---
+
+### iPhone and iPad
+
+There is no App Store app: every Chat1998 server is itself the iPhone / iPad app. On the phone, open your chat's
+address in **Safari** (for example `https://yourname.duckdns.org/`) and tap **Share > Add to Home Screen** for a
+full-screen Chat1998 icon. Use the https address for voice chat, because iOS only allows the microphone on secure pages.
+
+**Chat1998ACP on iPhone / iPad:** open `https://yourname.duckdns.org/acp/` (or `http://<server>:8080/acp/` at home)
+and add it to the Home Screen the same way. It is the full Control Panel, fitted to a phone screen. Saved servers
+stay on that device.
 
 ## 2. Voice chat and games
 
@@ -168,17 +171,17 @@ Add it to `GAME_INFO` and `GAME_IMPL` in `chatroom.html`, and to `GAME_TYPES` in
 `onMove(move, instant)` is also used to replay a game for watchers (`instant` = skip animation).
 The Pool, Connect Four and Tic-Tac-Toe code are working examples.
 
-## 2b. FaceSpace - profiles, friends and layouts
+## 2b. facespace - profiles, friends and layouts
 
 Click the **facespace** button in the chat toolbar (between Rooms and Print), or open
-`http://<server>:8080/facespace/`. FaceSpace is a mid-2000s style social network that lives on your Chat1998 server:
+`http://<server>:8080/facespace/`. facespace is a mid-2000s style social network that lives on your Chat1998 server:
 
-* **Log in with your Chat1998 screen name** (LTS account). New people can sign up on FaceSpace; that makes their
+* **Log in with your Chat1998 screen name** (LTS account). New people can sign up on facespace; that makes their
   Chat1998 account too. Everyone's first friend is the server's operator (the first name in `admins`).
-* **Profiles** the old way: name, picture, headline, mood, Contacting box, FaceSpace URL, Interests, Details,
+* **Profiles** the old way: name, picture, headline, mood, Contacting box, facespace URL, Interests, Details,
   Schools, "is in your extended network", latest blog entries, Blurbs (About me / Who I'd like to meet),
   Friend Space (Top 4 to Top 40), Friends Comments, and a **profile song** player. "Online Now!" shows people who
-  are in the chat or on FaceSpace.
+  are in the chat or on facespace.
 * **Friends** (requests, approve/deny, Top Friends order, favorites, block), **comments** (friends only),
   **blogs** with moods and comments, **bulletins** to all your friends, **mail** (inbox, sent, reply, forward),
   **browse** (women/men, ages, online now, with photos, sort) and **search**, up to 40 **photos**.
@@ -198,9 +201,9 @@ Click the **facespace** button in the chat toolbar (between Rooms and Print), or
   is already listed swaps the two), or copy your Top Friends. Unfriending someone takes them off the list.
 * Operators (names in `admins`) see an **Operator** bar on every profile: reset layout, clear profile text,
   remove pictures, remove song, and can delete any comment, blog comment or bulletin. Bans, the word filter and maintenance
-  mode apply to FaceSpace too. Turn FaceSpace off with `"facespaceEnabled": false` (or in Chat1998ACP > Multimedia).
+  mode apply to facespace too. Turn facespace off with `"facespaceEnabled": false` (or in Chat1998ACP > Multimedia).
 * Saved in `data/facespace.json`, pictures and songs in `data/facespace-uploads/`. Chat1998ACP backups include
-  FaceSpace (not the picture files; copy that folder too).
+  facespace (not the picture files; copy that folder too).
 * The numbered layouts load their pictures from pimp-my-profile.com, so they need internet. If a picture is gone,
   the normal contact links come back.
 
@@ -210,7 +213,7 @@ Click the **facespace** button in the chat toolbar (between Rooms and Print), or
 window. The Windows downloads of Chat1998 and Chat1998ACP include it (unchanged, in the `ShaderGlass` folder) and
 **start it by themselves with the zfast-crt shader**:
 
-* **Chat1998 server (Windows):** every chat or FaceSpace window opened in a browser on the server computer gets
+* **Chat1998 server (Windows):** every chat or facespace window opened in a browser on the server computer gets
   the CRT look. Settings in `config.json` or Chat1998ACP > Multimedia: `"shaderGlassEnabled"` (default true),
   `"shaderGlassShader"` (zfast-crt, zfast-crt-curvature, crt-royale, crt-geom, crt-guest-advanced, crt-lottes, crt-easymode, newpixie-crt,
   scanline, vhs, ntsc-vcr, gameboy, ega) and `"shaderGlassHideWhenInactive"`.
@@ -266,7 +269,12 @@ It runs on any computer that can reach your Chat1998 server: the server itself, 
 opens in a Brave app window and WebNavigator uses the same copy, each with its own profile in `Chat1998ACP-data/`.
 Your normal browser and any Brave you already have are not touched.
 
-* Windows: Brave 1.98.60 from Brave's official Windows zip (`brave-v1.98.60-win32-x64.zip`); every Brave file is signed by Brave Software, Inc.
+* Windows: Brave 1.98.60 from Brave's official Windows zips (`brave-v1.98.60-win32-x64.zip`, and `-win32-arm64.zip` for Windows on ARM); every Brave file is signed by Brave Software, Inc.
+* Mac: `Chat1998ACP.app` (Apple Silicon or Intel, ad-hoc signed) uses the Brave you have installed, or your normal
+  browser. Drag it to Applications; the first time Control-click > Open. Settings: `~/Library/Application Support/Chat1998ACP`.
+* iPhone, iPad, or any browser: the Chat1998 server serves the Control Panel itself at `/acp/`
+  (e.g. `https://yourname.duckdns.org/acp/`). Add it to the Home Screen for an app icon. Saved servers stay in that
+  browser; the offline C1998 Key Generator works there on https (or localhost).
 * Linux x64 and Raspberry Pi (arm64): Brave's official Linux zips, checked against Brave's published SHA-256.
 * The built-in Brave does **not** update itself; download a newer Chat1998ACP now and then for security fixes.
 * Ubuntu 23.10 and newer block Brave's security sandbox until it is set up once. Chat1998ACP tells you and gives you
@@ -285,7 +293,7 @@ message of the day, guest/sign-up switches, **maintenance mode**, limits) · Mul
 **Accounts** (add, reset password, make operator, set coins, delete, export) · **Rooms** (create, topic, clear,
 close) · **Polls [beta]** (people vote right in the chat) · History (every log, searchable) · Chat Operations
 (announcements, pop-up messages, MOTD, maintenance) · **Banned IPs** (IP, IP range like `192.168.1.*`, or name;
-timed or forever) · Post-Board · Games (stop games, leaderboards) · **FaceSpace** (members, sign-ups,
+timed or forever) · Post-Board · Games (stop games, leaderboards) · **facespace** (members, sign-ups,
 friendships, comments, blogs, bulletins, mail, photos, songs, profile views, storage, most-used layouts, top
 members; reset a layout, clear text, remove pictures/song/posts, wipe a profile, delete comments, bulletins and
 blog entries) · **C1998 Keys** · Backup.
@@ -386,7 +394,13 @@ Restart the server after editing.
 
 ## 6. Running it all the time
 
-### Raspberry Pi / Arch / CachyOS / EndeavourOS (systemd)
+### Debian, Ubuntu, Raspberry Pi OS, Arch (packages)
+
+The `.deb` and Arch packages install a `chat1998` service: `sudo systemctl enable --now chat1998`. Its data is in
+`/var/lib/chat1998` (owner key: `sudo cat /var/lib/chat1998/data/OWNER-KEY.txt`). The service may open ports 80/443
+for the bundled Caddy (`AmbientCapabilities=CAP_NET_BIND_SERVICE`).
+
+### Portable build on Linux / Raspberry Pi (systemd)
 
 ```bash
 sudo useradd -r -m -d /opt/chat1998 chat1998
@@ -414,8 +428,9 @@ When Windows Firewall asks, allow **Private networks**.
 
 ## 7. Opening it to the internet
 
-On your home network it works as-is. To let friends in from anywhere, **Chat1998 for Windows sets up the internet
-side by itself** with [Caddy](https://caddyserver.com) (Apache-2.0), which ships unchanged in the `Caddy` folder.
+On your home network it works as-is. To let friends in from anywhere, **Chat1998 sets up the internet side by
+itself** (Windows, Mac, Linux and Raspberry Pi) with [Caddy](https://caddyserver.com) (Apache-2.0), which ships
+unchanged in the `Caddy` folder of every server download.
 
 **First run:** Chat1998 opens the **Internet Connection Wizard** in your browser (any time later:
 `http://localhost:8080/setup`, on the server computer only). Pick one:
@@ -434,28 +449,34 @@ Click **Go Online** and Chat1998 does the rest, showing each step with a tick:
 3. keeps your DuckDNS name pointed at your home connection (every 5 minutes);
 4. gets a free certificate from Let's Encrypt (kept in `data/caddy/storage`) and renews it by itself.
 
-Windows Firewall asks about `caddy.exe` once: click **Allow access**. Caddy starts and stops with Chat1998, and the
+Windows Firewall asks about `caddy.exe` once: click **Allow access** (or **Allow in Firewall** in the wizard). On a
+Mac click **Allow** if asked. On Linux the packages let Caddy use ports 80/443; for the portable build run
+`sudo setcap cap_net_bind_service=+ep Caddy/caddy` once (the wizard shows this if it is needed), and
+`sudo ufw allow 80,443/tcp` if you use ufw. A Pi without a screen: use Chat1998ACP > Internet (https). Caddy starts and stops with Chat1998, and the
 chat believes `X-Forwarded-For` only on requests that came through its own Caddy, so logs, bans and the ACP show
 real IP addresses. Chat1998ACP shows all of this, and changes it, in **Internet (https)**, and connects to
 `https://yourname.duckdns.org` with no certificate prompt.
 
 * Forward only 80 and 443, not 8080 or 8443.
 * Keep an operator account and watch `audit-*.log`.
-* **Linux / Raspberry Pi** downloads don't include Caddy (ports below 1024 need root there). Install Caddy from your
-  distribution and use `chat.example.com { reverse_proxy localhost:8080 }`, then set `"trustProxy": true`.
+* Already run your own web server? Leave internet access off, use `chat.example.com { reverse_proxy localhost:8080 }`,
+  then set `"trustProxy": true`.
+* The wizard warns when your provider uses CGNAT (no public address of your own); then ask the provider for one.
 
 ---
 
 ## 8. Building the portable programs yourself
 
-`build.js` downloads the official Caddy release zip for Windows from GitHub the first time (kept in
+`build.js` downloads the official Caddy release for each system from GitHub the first time (kept in
 `build-cache/caddy/`) and stops if its SHA-512 is not the one Caddy published (pinned in `build-caddy.js`).
 
 ```bash
 node build.js
 ```
 
-Builds all four (win-x64, linux-x64, linux-arm64, linux-armv7l) into `dist/`. To build only some: `node build.js linux-arm64 win-x64`.
+Builds all seven (win-x64, win-arm64, darwin-arm64, darwin-x64, linux-x64, linux-arm64, linux-armv7l) into `dist/`.
+Mac builds are ad-hoc signed with `codesign` on a Mac or [rcodesign](https://github.com/indygreg/apple-platform-rs)
+(`cargo install apple-codesign`) elsewhere. To build only some: `node build.js linux-arm64 win-x64`.
 The script downloads the official Node runtime from nodejs.org the first time and caches it in `build-cache/`.
 
 Chat1998ACP is built the same way:
@@ -464,7 +485,7 @@ Chat1998ACP is built the same way:
 node build-acp.js
 ```
 
-The builder bundles Brave from `build-cache/`: `brave-win64/` (Brave's official `brave-v<version>-win32-x64.zip` unzipped, or Brave Portable; or set `BRAVE_PORTABLE_DIR`),
+The builder bundles Brave from `build-cache/`: `brave-win64/` (Brave's official `brave-v<version>-win32-x64.zip` unzipped, or Brave Portable; or set `BRAVE_PORTABLE_DIR`), `brave-winarm64/` (`brave-v<version>-win32-arm64.zip` unzipped),
 `brave-linux-x64/` and `brave-linux-arm64/` (unzipped official releases from
 <https://github.com/brave/brave-browser/releases>, with the zips kept beside them so the version is read from the name).
 If no portable Brave is found for Windows, `acp/BraveBrowserSetup*.exe` is included instead.
@@ -472,11 +493,11 @@ If no portable Brave is found for Windows, `acp/BraveBrowserSetup*.exe` is inclu
 Installers, Linux packages and Android apps are made from those builds:
 
 ```bash
-node build-packages.js windows arch flatpak
+node build-packages.js windows deb arch flatpak
 node build-android.js
 ```
 
-They need (Debian/Ubuntu names) `nsis`, `libarchive-tools`, `zstd`, `flatpak`, `ostree`, and for Android
+They need (Debian/Ubuntu names) `nsis`, `dpkg`, `libarchive-tools`, `zstd`, `flatpak`, `ostree`, and for Android
 `android-sdk-build-tools android-sdk-platform-23 apksigner dalvik-exchange` plus a JDK. No Gradle, no Electron.
 The first Android build makes a signing key in `build-cache/android/`: keep it private and keep a copy, because
 updates of the app must be signed with the same key. It is never put in the source zip.
@@ -498,7 +519,7 @@ Older packages in `dist/` are removed, and each release is noted in `BUILD-HISTO
 `--server-only`, `--acp-only`. `node build.js` and `node build-acp.js` on their own use the current number.
 
 The version shows in the server window when it starts, on the chat sign-on box and in Help > About Chat1998, at the
-bottom of every FaceSpace page, in Chat1998ACP (Overview > "server version", Help > About, which also says if the
+bottom of every facespace page, in Chat1998ACP (Overview > "server version", Help > About, which also says if the
 server is a different version), in each package's README.txt and in the Windows file properties of Chat1998ACP.exe.
 
 ## Files
@@ -524,9 +545,8 @@ lib/caddy.js         internet access: runs the bundled Caddy, DuckDNS updates, s
 lib/upnp.js          asks the router to forward ports 80 and 443 (UPnP)
 public/setup.html    the Internet Connection Wizard (http://localhost:8080/setup)
 build-caddy.js       puts the official Caddy (checksum-checked) into the Windows package
-lib/facespace.js     FaceSpace: profiles, friends, comments, blogs, bulletins, mail, uploads (/facespace/, /fs/api/)
-public/facespace/    FaceSpace pages (index.html, app.js, style.css, layouts.json, img/)
-lib/webapp.js        iPhone / iPad home-screen app: /app/ page, Web Clip profile, manifest, icons (public/app/)
+lib/facespace.js     facespace: profiles, friends, comments, blogs, bulletins, mail, uploads (/facespace/, /fs/api/)
+public/facespace/    facespace pages (index.html, app.js, style.css, layouts.json, img/)
 lib/addons.js        game add-ins: uploads, sharing, high scores, the sandboxed game files (/games/, /api/addons/)
 public/games-sdk/    the Game Kit (c1998.js, README.html) and the two example games
 public/games-launcher/ the Chat1998 Launcher for the PC Games slots (Windows, PowerShell)
@@ -542,7 +562,7 @@ start-windows.bat    start from source on Windows
 ## Credits
 
 * Pool and dial-up sounds: trimmed from the recordings supplied for Chat1998.
-* FaceSpace logo and toolbar icon: supplied for Chat1998. Numbered profile layouts: generated at Pimp My Profile
+* facespace logo and toolbar icon: supplied for Chat1998. Numbered profile layouts: generated at Pimp My Profile
   (https://www.pimp-my-profile.com/), credited on every profile that uses one.
 * ShaderGlass by mausimus (https://github.com/mausimus/ShaderGlass), GPL-3.0, shipped unchanged; its shaders are
   from the RetroArch shader library (https://github.com/libretro/slang-shaders), each under its own license.
