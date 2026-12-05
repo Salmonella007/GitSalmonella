@@ -33,25 +33,25 @@ AIM-style Instant Message windows.
 ### A) Pick a download
 
 Nothing puts icons on your desktop or in the Start menu (the 1998 original didn't either). Each download comes
-for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.08.07` stands for the version.
+for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.08.08` stands for the version.
 
 | Machine | Download | Start it |
 |---|---|---|
-| Windows 10 / 11, portable | `Chat1998-v0.08.07-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
-| Windows 10 / 11, installer | `Chat1998-v0.08.07-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
-| Windows 11 on ARM (Snapdragon, Surface Pro X) | `Chat1998-v0.08.07-Windows-11-ARM-portable.zip` or `-Windows-11-ARM-Setup.exe` | same as the Windows 10 / 11 downloads above |
-| Mac with Apple Silicon (M1 or newer) | `Chat1998-v0.08.07-macOS-Apple-Silicon.zip` | unzip, Control-click **Start Chat1998.command** > **Open** > **Open** (the first time only; it is not signed by Apple) |
-| Mac with Intel | `Chat1998-v0.08.07-macOS-Intel.zip` | same as above |
-| Debian, Ubuntu, Mint (PC) | `chat1998_0.08.07-1_amd64.deb` | `sudo apt install ./chat1998_0.08.07-1_amd64.deb`, then `sudo systemctl enable --now chat1998` (or run `chat1998`) |
-| Raspberry Pi OS 64-bit / 32-bit | `chat1998_0.08.07-1_arm64.deb` / `chat1998_0.08.07-1_armhf.deb` | same as above |
-| Arch, CachyOS, EndeavourOS | `chat1998-0.08.07-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
-| Any Linux (Flatpak) | `Chat1998-v0.08.07.flatpak` | `flatpak install --user Chat1998-v0.08.07.flatpak`, then `flatpak run net.chat1998.Chat1998` |
-| Any Linux PC, portable | `Chat1998-v0.08.07-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
-| Raspberry Pi 4 / 5 or 3 (64-bit OS) | `Chat1998-v0.08.07-linux-arm64.tar.gz` | same as above |
-| Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.07-linux-armv7l-RaspberryPi.tar.gz` | same as above |
+| Windows 10 / 11, portable | `Chat1998-v0.08.08-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
+| Windows 10 / 11, installer | `Chat1998-v0.08.08-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
+| Windows 11 on ARM (Snapdragon, Surface Pro X) | `Chat1998-v0.08.08-Windows-11-ARM-portable.zip` or `-Windows-11-ARM-Setup.exe` | same as the Windows 10 / 11 downloads above |
+| Mac with Apple Silicon (M1 or newer) | `Chat1998-v0.08.08-macOS-Apple-Silicon.zip` | unzip, Control-click **Start Chat1998.command** > **Open** > **Open** (the first time only; it is not signed by Apple) |
+| Mac with Intel | `Chat1998-v0.08.08-macOS-Intel.zip` | same as above |
+| Debian, Ubuntu, Mint (PC) | `chat1998_0.08.08-1_amd64.deb` | `sudo apt install ./chat1998_0.08.08-1_amd64.deb`, then `sudo systemctl enable --now chat1998` (or run `chat1998`) |
+| Raspberry Pi OS 64-bit / 32-bit | `chat1998_0.08.08-1_arm64.deb` / `chat1998_0.08.08-1_armhf.deb` | same as above |
+| Arch, CachyOS, EndeavourOS | `chat1998-0.08.08-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
+| Any Linux (Flatpak) | `Chat1998-v0.08.08.flatpak` | `flatpak install --user Chat1998-v0.08.08.flatpak`, then `flatpak run net.chat1998.Chat1998` |
+| Any Linux PC, portable | `Chat1998-v0.08.08-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
+| Raspberry Pi 4 / 5 or 3 (64-bit OS) | `Chat1998-v0.08.08-linux-arm64.tar.gz` | same as above |
+| Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.08-linux-armv7l-RaspberryPi.tar.gz` | same as above |
 | iPhone / iPad | nothing to download | open your chat's address in Safari, **Share > Add to Home Screen**. Chat1998ACP: the same with `https://<your chat>/acp/` |
-| Android 5.0 or newer | `Chat1998-v0.08.07-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
-| Source code | `Chat1998-v0.08.07-source.zip` | see option B and section 8 |
+| Android 5.0 or newer | `Chat1998-v0.08.08-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
+| Source code | `Chat1998-v0.08.08-source.zip` | see option B and section 8 |
 
 Then open **http://localhost:8080/**. Other computers on your network use the address the program prints,
 for example `http://192.168.1.50:8080/`.
