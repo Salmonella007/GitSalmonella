@@ -33,12 +33,12 @@ AIM-style Instant Message windows.
 ### A) Pick a download
 
 Nothing puts icons on your desktop or in the Start menu (the 1998 original didn't either). Each download comes
-for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.08.06` stands for the version.
+for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.08.07` stands for the version.
 
 | Machine | Download | Start it |
 |---|---|---|
-| Windows 10 / 11, portable | `Chat1998-v0.08.06-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
-| Windows 10 / 11, installer | `Chat1998-v0.08.06-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
+| Windows 10 / 11, portable | `Chat1998-v0.08.07-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
+| Windows 10 / 11, installer | `Chat1998-v0.08.07-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
 | Arch, CachyOS, EndeavourOS | `chat1998-0.08.06-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
 | Any Linux (Flatpak) | `Chat1998-v0.08.06.flatpak` | `flatpak install --user Chat1998-v0.08.06.flatpak`, then `flatpak run net.chat1998.Chat1998` |
 | Any Linux PC, portable | `Chat1998-v0.08.06-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
@@ -46,7 +46,7 @@ for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.
 | Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.06-linux-armv7l-RaspberryPi.tar.gz` | same as above |
 | Android 5.0 or newer | `Chat1998-v0.08.06-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
 | iPhone / iPad | nothing to download | in Safari open `http://<your server>:8080/app/` (see *iPhone and iPad* below) |
-| Source code | `Chat1998-v0.08.06-source.zip` | see option B and section 8 |
+| Source code | `Chat1998-v0.08.07-source.zip` | see option B and section 8 |
 
 Then open **http://localhost:8080/**. Other computers on your network use the address the program prints,
 for example `http://192.168.1.50:8080/`.
@@ -110,7 +110,8 @@ Browsers only allow the microphone on **secure (https) pages**, so the server al
   "not private". That's expected for a self-made certificate: click **Advanced -> Proceed**.
 * If someone clicks Join Voice on the plain `http://...:8080` address, Chat1998 offers to switch them over.
 * `http://localhost` and the double-clicked `chatroom.html` count as secure already.
-* Got a real domain? Put Caddy/nginx in front (section 7) and set `"https": {"enabled": false}`.
+* On the internet address that Chat1998 sets up for you (section 7, `https://yourname.duckdns.org/`) voice chat works
+  with no warning at all, because that address has a real certificate.
 * If the server's IP address changes, delete `data/tls-cert.pem` and `data/tls-key.pem` and restart.
 
 Audio goes **directly between the browsers** (WebRTC); the server only passes along the connection setup.
@@ -366,7 +367,8 @@ every log in the browser through **Options → Server Logs...**.
 | `logLevel` | `info` | `debug` also logs every PM's sender/recipient (not the text) |
 | `logChat`, `logPrivateMessages` | `true`, `false` | transcript logging |
 | `logRetentionDays` | `30` | delete older logs (0 = keep forever) |
-| `trustProxy` | `false` | set `true` behind nginx/Caddy so logs show the real IP |
+| `trustProxy` | `false` | set `true` behind your own nginx/Caddy so logs show the real IP (not needed for the built-in Caddy) |
+| `internet` | `{"enabled": false, ...}` | internet access with the built-in Caddy (section 7): `domain`, `email`, `duckdnsToken`, `upnp`. Set it up with the wizard or Chat1998ACP > Internet |
 | `allowCors` | `true` | lets the double-clicked `.html` connect to the server |
 | `https` | `{"enabled": true, "port": 8443}` | secure port for voice chat; add `"cert"`/`"key"` file paths to use your own certificate |
 | `voiceMax` | `8` | most people in one room's voice chat |
@@ -410,18 +412,44 @@ When Windows Firewall asks, allow **Private networks**.
 
 ---
 
-## 7. Opening it to the internet (read first)
+## 7. Opening it to the internet
 
-On your home network it works as-is. To let friends in from outside:
+On your home network it works as-is. To let friends in from anywhere, **Chat1998 for Windows sets up the internet
+side by itself** with [Caddy](https://caddyserver.com) (Apache-2.0), which ships unchanged in the `Caddy` folder.
 
-* Put it behind a reverse proxy with **HTTPS** (Caddy is easiest: `chat.example.com { reverse_proxy localhost:8080 }`),
-  then set `"trustProxy": true`. Without HTTPS, passwords cross the internet unencrypted.
-* Forward only the proxy's port (443) on your router, not 8080.
+**First run:** Chat1998 opens the **Internet Connection Wizard** in your browser (any time later:
+`http://localhost:8080/setup`, on the server computer only). Pick one:
+
+* **A free DuckDNS name** - sign in at [duckdns.org](https://www.duckdns.org/), add a name, paste the name and your
+  token into the wizard. Your chat becomes `https://yourname.duckdns.org/`.
+* **Your own domain** - point an A record at your home internet address (the wizard shows it) and type the name.
+* **Only my home network** - nothing changes; run the wizard again whenever you like.
+
+Click **Go Online** and Chat1998 does the rest, showing each step with a tick:
+
+1. writes `data/caddy/Caddyfile` (`yourname.duckdns.org { reverse_proxy 127.0.0.1:8080 }`) and starts Caddy, which
+   serves https on port 443 and sends port 80 to https;
+2. asks your router to forward **TCP 80 and 443** to this computer (UPnP). If the router says no (UPnP off), the
+   wizard tells you the exact rule to add in the router's settings;
+3. keeps your DuckDNS name pointed at your home connection (every 5 minutes);
+4. gets a free certificate from Let's Encrypt (kept in `data/caddy/storage`) and renews it by itself.
+
+Windows Firewall asks about `caddy.exe` once: click **Allow access**. Caddy starts and stops with Chat1998, and the
+chat believes `X-Forwarded-For` only on requests that came through its own Caddy, so logs, bans and the ACP show
+real IP addresses. Chat1998ACP shows all of this, and changes it, in **Internet (https)**, and connects to
+`https://yourname.duckdns.org` with no certificate prompt.
+
+* Forward only 80 and 443, not 8080 or 8443.
 * Keep an operator account and watch `audit-*.log`.
+* **Linux / Raspberry Pi** downloads don't include Caddy (ports below 1024 need root there). Install Caddy from your
+  distribution and use `chat.example.com { reverse_proxy localhost:8080 }`, then set `"trustProxy": true`.
 
 ---
 
 ## 8. Building the portable programs yourself
+
+`build.js` downloads the official Caddy release zip for Windows from GitHub the first time (kept in
+`build-cache/caddy/`) and stops if its SHA-512 is not the one Caddy published (pinned in `build-caddy.js`).
 
 ```bash
 node build.js
@@ -492,6 +520,10 @@ public/chatroom.html the entire client, one file
 VERSION              the release number (v0.08.02); release.js / version.js update and read it
 lib/shaderglass.js   starts ShaderGlass over Chat1998 windows on Windows (server and Chat1998ACP)
 build-shaderglass.js puts the official ShaderGlass into the Windows packages
+lib/caddy.js         internet access: runs the bundled Caddy, DuckDNS updates, setup wizard back end
+lib/upnp.js          asks the router to forward ports 80 and 443 (UPnP)
+public/setup.html    the Internet Connection Wizard (http://localhost:8080/setup)
+build-caddy.js       puts the official Caddy (checksum-checked) into the Windows package
 lib/facespace.js     FaceSpace: profiles, friends, comments, blogs, bulletins, mail, uploads (/facespace/, /fs/api/)
 public/facespace/    FaceSpace pages (index.html, app.js, style.css, layouts.json, img/)
 lib/webapp.js        iPhone / iPad home-screen app: /app/ page, Web Clip profile, manifest, icons (public/app/)
@@ -514,6 +546,8 @@ start-windows.bat    start from source on Windows
   (https://www.pimp-my-profile.com/), credited on every profile that uses one.
 * ShaderGlass by mausimus (https://github.com/mausimus/ShaderGlass), GPL-3.0, shipped unchanged; its shaders are
   from the RetroArch shader library (https://github.com/libretro/slang-shaders), each under its own license.
+* Caddy by Matthew Holt and the Caddy contributors (https://caddyserver.com), Apache-2.0, shipped unchanged in
+  the Windows download of Chat1998 (source: <https://github.com/caddyserver/caddy>).
 * Ad and tracker lists: EasyList and EasyPrivacy (https://easylist.to), GPLv3 / CC BY-SA 3.0.
 * Brave is a trademark of Brave Software, Inc. The bundled Brave is unmodified (MPL 2.0, source at
   <https://github.com/brave/brave-browser>); the Windows portable wrapper is from Portapps (<https://portapps.io>).
