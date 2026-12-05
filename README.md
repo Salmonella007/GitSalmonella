@@ -39,12 +39,12 @@ for **Chat1998** (the chat server) and **Chat1998ACP** (the control panel); `v0.
 |---|---|---|
 | Windows 10 / 11, portable | `Chat1998-v0.08.07-Windows-10-11-portable.zip` | unzip anywhere (a USB stick is fine), double-click **Start Chat1998.bat** |
 | Windows 10 / 11, installer | `Chat1998-v0.08.07-Windows-10-11-Setup.exe` | offline installer: no admin rights, installs for your account only, open the program from the folder the installer shows at the end. Remove it in Settings > Apps |
-| Arch, CachyOS, EndeavourOS | `chat1998-0.08.06-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
-| Any Linux (Flatpak) | `Chat1998-v0.08.06.flatpak` | `flatpak install --user Chat1998-v0.08.06.flatpak`, then `flatpak run net.chat1998.Chat1998` |
-| Any Linux PC, portable | `Chat1998-v0.08.06-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
-| Raspberry Pi 4 / 5 or 3 (64-bit OS) | `Chat1998-v0.08.06-linux-arm64.tar.gz` | same as above |
-| Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.06-linux-armv7l-RaspberryPi.tar.gz` | same as above |
-| Android 5.0 or newer | `Chat1998-v0.08.06-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
+| Arch, CachyOS, EndeavourOS | `chat1998-0.08.07-1-x86_64.pkg.tar.zst` | `sudo pacman -U chat1998-*.pkg.tar.zst`, then `chat1998` (or `sudo systemctl enable --now chat1998`) |
+| Any Linux (Flatpak) | `Chat1998-v0.08.07.flatpak` | `flatpak install --user Chat1998-v0.08.07.flatpak`, then `flatpak run net.chat1998.Chat1998` |
+| Any Linux PC, portable | `Chat1998-v0.08.07-linux-x64.tar.gz` | `tar xzf Chat1998-*-linux-x64.tar.gz && cd Chat1998-linux-x64 && ./start.sh` |
+| Raspberry Pi 4 / 5 or 3 (64-bit OS) | `Chat1998-v0.08.07-linux-arm64.tar.gz` | same as above |
+| Raspberry Pi 3 / 2 (32-bit Raspberry Pi OS) | `Chat1998-v0.08.07-linux-armv7l-RaspberryPi.tar.gz` | same as above |
+| Android 5.0 or newer | `Chat1998-v0.08.07-Android.apk` | install it (allow "unknown apps" for your file manager or browser), then type your chat server's address on the sign-on box |
 | iPhone / iPad | nothing to download | in Safari open `http://<your server>:8080/app/` (see *iPhone and iPad* below) |
 | Source code | `Chat1998-v0.08.07-source.zip` | see option B and section 8 |
 
@@ -266,7 +266,7 @@ It runs on any computer that can reach your Chat1998 server: the server itself, 
 opens in a Brave app window and WebNavigator uses the same copy, each with its own profile in `Chat1998ACP-data/`.
 Your normal browser and any Brave you already have are not touched.
 
-* Windows: Brave Portable (Portapps build of Brave 1.98.60); every Brave file is signed by Brave Software, Inc.
+* Windows: Brave 1.98.60 from Brave's official Windows zip (`brave-v1.98.60-win32-x64.zip`); every Brave file is signed by Brave Software, Inc.
 * Linux x64 and Raspberry Pi (arm64): Brave's official Linux zips, checked against Brave's published SHA-256.
 * The built-in Brave does **not** update itself; download a newer Chat1998ACP now and then for security fixes.
 * Ubuntu 23.10 and newer block Brave's security sandbox until it is set up once. Chat1998ACP tells you and gives you
@@ -464,7 +464,7 @@ Chat1998ACP is built the same way:
 node build-acp.js
 ```
 
-The builder bundles Brave from `build-cache/`: `brave-win64/` (unpacked Brave Portable, or set `BRAVE_PORTABLE_DIR`),
+The builder bundles Brave from `build-cache/`: `brave-win64/` (Brave's official `brave-v<version>-win32-x64.zip` unzipped, or Brave Portable; or set `BRAVE_PORTABLE_DIR`),
 `brave-linux-x64/` and `brave-linux-arm64/` (unzipped official releases from
 <https://github.com/brave/brave-browser/releases>, with the zips kept beside them so the version is read from the name).
 If no portable Brave is found for Windows, `acp/BraveBrowserSetup*.exe` is included instead.
@@ -550,4 +550,4 @@ start-windows.bat    start from source on Windows
   the Windows download of Chat1998 (source: <https://github.com/caddyserver/caddy>).
 * Ad and tracker lists: EasyList and EasyPrivacy (https://easylist.to), GPLv3 / CC BY-SA 3.0.
 * Brave is a trademark of Brave Software, Inc. The bundled Brave is unmodified (MPL 2.0, source at
-  <https://github.com/brave/brave-browser>); the Windows portable wrapper is from Portapps (<https://portapps.io>).
+  <https://github.com/brave/brave-browser>).
